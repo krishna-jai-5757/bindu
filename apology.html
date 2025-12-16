@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Letter to the Person I hold dear 💗</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="fade-in">
+
+  <!-- 🎵 Music Control -->
+  <div class="music-control">
+    <button id="musicBtn" onclick="toggleMusic()">▶️ Play Song</button>
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- 📸 IMAGE SLIDESHOW -->
+  <div class="slideshow" id="slideshow">
+    <img id="slideImage" src="images/pic1.jpeg" alt="Memories">
+
+    <div class="slide-controls">
+      <button class="nav-btn" onclick="prevSlide()">⟵ Back</button>
+      <button class="nav-btn" onclick="nextSlide()">Next ➜</button>
+    </div>
+  </div>
+
+  <!-- 💖 APOLOGY + OUTRO -->
+  <div class="center hidden" id="apologyContent">
+
+    <h1>💖 I’m Really Sorry, Bindu 💖</h1>
+
+    <!-- Apology text -->
+    <div id="apologyText">
+      <p class="message">
+        I’m really sorry… 🥺 I swear I’ve been thinking about this nonstop and it’s killing me inside 💔.
+        I know I messed up, and knowing I hurt you is honestly the worst feeling ever.
+        I never meant to make you feel like this, but I know that doesn’t change what happened 😞.
+        I feel so bad and so guilty, and I wish I could just take everything back.
+        <br><br>
+
+        You mean a lot to me, more than I ever say out loud 🤍.
+        I care about you so much — your feelings, your smile, everything about you.
+        When you’re okay, I feel okay, and when you’re not, it really messes me up knowing it’s because of me 😔.
+        I really do love you ❤️, and the thought of losing you scares me so bad 🥀.
+        <br><br>
+
+        I know saying sorry isn’t enough, but I’m saying it from my heart 💗.
+        I just want one more chance, that’s all 🙏.
+        I wanna fix things, do better, and show you through my actions how much you actually mean to me 🫶.
+        I promise I’m trying and I’ll keep trying.
+        Please forgive me… I’m truly sorry and I care about you more than you know 💞.
+      </p>
+
+      <div class="end-section">
+        <button class="end-btn" onclick="showOutro()">💖 End 💖</button>
+      </div>
+    </div>
+
+    <!-- Outro (hidden until End is pressed) -->
+    <div class="outro hidden" id="outro">
+      <img src="images/outro.jpeg" alt="With Love">
+      <p class="outro-text">
+        Thank you for taking the time to read this 💞<br>
+        Every word came from my heart…<br>
+        and I’ll always care about you 🌷
+      </p>
+    </div>
+
+  </div>
+
+  <script src="script1.js"></script>
+</body>
+</html>

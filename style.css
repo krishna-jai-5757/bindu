@@ -1,0 +1,338 @@
+/* =====================================================
+   GLOBAL
+===================================================== */
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* =====================================================
+   FLOATING EMOJIS (FIXED – ABOVE SLIDESHOW)
+===================================================== */
+
+.emoji {
+  position: fixed;                 /* key fix */
+  font-size: 2rem;
+  pointer-events: none;
+  animation: float 7s linear infinite;
+  z-index: 1000;                   /* above slideshow (999) */
+  opacity: 0.9;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(100vh);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+}
+
+/* =====================================================
+   APOLOGY CONTENT
+===================================================== */
+
+.center {
+  position: relative;
+  max-width: 100%;
+  text-align: center;
+  padding: 20px;
+}
+
+#apologyContent {
+  margin-top: 40px;
+}
+
+h1 {
+  font-size: 3em;
+  margin-bottom: 20px;
+  color: #b03060;
+}
+
+.message {
+  font-size: 1.15em;
+  line-height: 1.8;
+  max-width: 850px;
+  margin: auto;
+  color: #5a3d3d;
+  background: rgba(255, 255, 255, 0.35);
+  padding: 28px;
+  border-radius: 18px;
+  backdrop-filter: blur(6px);
+}
+
+/* =====================================================
+   FIRST PAGE (PRESS TO OPEN)
+===================================================== */
+
+.first-page {
+  height: 100vh;
+  background: linear-gradient(135deg, #ffb6c1, #ffd1dc);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.open-box {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.35);
+  padding: 40px 50px;
+  border-radius: 20px;
+  backdrop-filter: blur(6px);
+}
+
+.open-box h1 {
+  color: #b03060;
+  font-size: 2.8em;
+  margin-bottom: 10px;
+}
+
+.open-box p {
+  color: #5a3d3d;
+  margin-bottom: 20px;
+  font-size: 1.1em;
+}
+
+.open-btn {
+  padding: 15px 30px;
+  background: #b03060;
+  color: white;
+  border: none;
+  font-size: 1.2em;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.open-btn:hover {
+  background: #8b204a;
+  transform: scale(1.05);
+}
+
+.open-quote {
+  margin-top: 18px;
+  font-size: 0.95em;
+  color: #6b3a4b;
+  font-style: italic;
+  opacity: 0.85;
+}
+
+/* =====================================================
+   SLIDESHOW
+===================================================== */
+
+.hidden {
+  display: none;
+}
+
+.slideshow {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #ffb6c1, #ffd1dc);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 999; /* emojis are now above this */
+}
+
+.slideshow img {
+  max-width: 85%;
+  max-height: 70%;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* Controls */
+
+.slide-controls {
+  margin-top: 25px;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-btn {
+  padding: 12px 26px;
+  background: #b03060;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 1.05em;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.nav-btn:hover {
+  background: #8b204a;
+  transform: scale(1.05);
+}
+
+/* =====================================================
+   SLIDE ANIMATIONS
+===================================================== */
+
+.slide-next {
+  animation: slideNext 0.8s ease forwards;
+}
+
+.slide-prev {
+  animation: slidePrev 0.8s ease forwards;
+}
+
+@keyframes slideNext {
+  from {
+    opacity: 0;
+    transform: translateX(60px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes slidePrev {
+  from {
+    opacity: 0;
+    transform: translateX(-60px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* =====================================================
+   PAGE TRANSITIONS
+===================================================== */
+
+.fade-in {
+  animation: fadeInZoom 1s ease;
+}
+
+@keyframes fadeInZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =====================================================
+   MUSIC BUTTON
+===================================================== */
+
+.music-control {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1100; /* above slideshow & emojis */
+}
+
+#musicBtn {
+  padding: 10px 18px;
+  background: rgba(176, 48, 96, 0.9);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-size: 0.95em;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+
+#musicBtn:hover {
+  background: #8b204a;
+}
+
+/* =====================================================
+   END / OUTRO SECTION
+===================================================== */
+
+.end-section {
+  margin-top: 35px;
+  display: flex;
+  justify-content: center;
+}
+
+.end-btn {
+  padding: 14px 36px;
+  background: #b03060;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.end-btn:hover {
+  background: #8b204a;
+  transform: scale(1.05);
+}
+
+/* Outro */
+
+.outro {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;   /* ✅ centers image + text */
+  text-align: center;    /* ✅ centers text */
+  animation: fadeInZoom 1.2s ease;
+}
+
+.outro img {
+  max-width: 280px;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+  margin-bottom: 18px;
+}
+
+.outro-text {
+  font-size: 1.05em;
+  color: #5a3d3d;
+  line-height: 1.7;
+}
+
+/* =====================================================
+   FADE TRANSITION FOR END
+===================================================== */
+
+.fade-out {
+  animation: fadeOut 0.8s ease forwards;
+}
+
+.fade-in-soft {
+  animation: fadeInSoft 1.2s ease forwards;
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@keyframes fadeInSoft {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
